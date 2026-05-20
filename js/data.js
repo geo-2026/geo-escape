@@ -210,10 +210,11 @@ const LANDFORMS = [
     diagrams: ["해식애 모식도1.jpg", "해식애 모식도 2.jpg", "해식애 모식도3.jpg"],
     description: "파도의 침식 작용으로 해안에 형성된 가파른 절벽.",
     formation: "파랑이 해안 기반암을 두드려 깎으며, 절벽이 후퇴(retreat)한다. 발치에는 파식대가 남는다.",
-    funFact: "아일랜드 모허 절벽(Cliffs of Moher)은 214m 높이.",
-    place: "Cliffs of Moher, Ireland",
-    coords: [52.9715, -9.4309],
-    wikiSearch: "Cliffs of Moher sea cliff",
+    funFact: "영국 도싯의 Durdle Door 일대 — 백악(Chalk) 절벽이 바다와 맞닿아 있다.",
+    place: "Durdle Door, Dorset, England",
+    coords: [50.6228, -2.2780],
+    wikiSearch: "Durdle Door cliff",
+    photoFile: "File:Cliff top above Durdle Door - geograph.org.uk - 755048.jpg",
     choices: ["해식애", "시스택", "시아치", "피오르 해안"]
   },
   {
@@ -249,10 +250,11 @@ const LANDFORMS = [
     diagrams: ["시아치 모식도 1.jpg", "시아치 모식도 2.jpg", "시아치 모식도 3.jpg"],
     description: "해식동굴이 양쪽으로 관통하여 다리 모양의 아치가 된 해안 지형.",
     formation: "해식동굴이 더 깊게 침식되어 반대편으로 뚫리면 아치(arch) 형태가 된다.",
-    funFact: "영국 도싯의 더들 도어(Durdle Door)가 대표적이다.",
-    place: "Durdle Door, England",
+    funFact: "영국 도싯의 Durdle Door — 약 1억 4천만 년 전 쥐라기 석회암이 만든 아치.",
+    place: "Durdle Door, Dorset, England",
     coords: [50.6213, -2.2766],
-    wikiSearch: "Durdle Door sea arch",
+    wikiSearch: "Durdle Door",
+    photoFile: "File:Durdle Door Overview.jpg",
     choices: ["시아치", "시스택", "해식동굴", "해식애"]
   },
   {
@@ -262,10 +264,11 @@ const LANDFORMS = [
     diagrams: ["파식대 모식도1.jpg"],
     description: "해식애가 후퇴하면서 그 발치에 평탄하게 깎여 남은 암반 지형.",
     formation: "절벽이 파도에 깎여 후퇴할 때, 해수면 부근의 단단한 기반이 평탄면으로 남는다.",
-    funFact: "썰물 때 드러나며, 조간대 생태계의 중요한 공간이 된다.",
-    place: "Yehliu Geopark, Taiwan",
-    coords: [25.2069, 121.6906],
-    wikiSearch: "Wave-cut platform shore",
+    funFact: "영국 도싯의 Durdle Door 해안 — 절벽 아래로 펼쳐진 평탄면이 파식대.",
+    place: "Durdle Door, Dorset, England",
+    coords: [50.6203, -2.2750],
+    wikiSearch: "Durdle Door coastline",
+    photoFile: "File:Durdle Door , Coastline - geograph.org.uk - 1119698.jpg",
     choices: ["파식대", "해식애", "시스택", "리아스 해안"]
   },
 

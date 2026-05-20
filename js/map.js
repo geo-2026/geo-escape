@@ -69,7 +69,7 @@ function formatCoords([lat, lng]) {
 async function loadPopupPhoto(l) {
   const img = document.getElementById(`popup-img-${l.id}`);
   if (!img || img.src) return;
-  const photo = await fetchWikimediaPhoto(l.wikiSearch);
+  const photo = await fetchWikimediaPhoto(l);
   if (photo && img) img.src = photo.url;
 }
 

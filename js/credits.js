@@ -37,7 +37,7 @@ async function showCredits() {
 
       // 사진을 비동기로 로드 (이미 캐시되어 있을 가능성 큼)
       const img = card.querySelector("img");
-      fetchWikimediaPhoto(l.wikiSearch).then(photo => {
+      fetchWikimediaPhoto(l).then(photo => {
         if (photo) img.src = photo.url;
         else img.src = diagramUrl(l.diagrams[0]); // fallback to diagram
       });

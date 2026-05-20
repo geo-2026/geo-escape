@@ -175,7 +175,7 @@ async function useHintPhoto(l) {
   const panel = document.getElementById("hint-photo");
   panel.classList.remove("hidden");
 
-  const photo = await fetchWikimediaPhoto(l.wikiSearch);
+  const photo = await fetchWikimediaPhoto(l);
   const img = document.getElementById("photo-img");
   const loading = document.getElementById("photo-loading");
   const credit = document.getElementById("photo-credit");
