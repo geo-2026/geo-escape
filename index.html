@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GEO ESCAPE — 지질학자의 미궁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/credits.css" />
+</head>
+<body>
+
+<!-- ====================================================== -->
+<!-- 0. 인트로 (스릴러 분위기)                             -->
+<!-- ====================================================== -->
+<section id="screen-intro" class="screen active">
+  <div class="vignette"></div>
+  <div class="scanline"></div>
+  <div class="intro-inner">
+    <p class="warn">⚠ TOP-SECRET FIELD REPORT · KR-2026</p>
+    <h1 class="title">
+      <span class="flicker">GEO</span>
+      <span class="bleed">ESCAPE</span>
+    </h1>
+    <p class="subtitle">지질학자의 미궁 — 18개의 지형, 5개의 봉인된 방</p>
+    <div class="story">
+      <p>당신은 지각의 가장 독특한 지형들을 조사하던 지질학자다.</p>
+      <p>현장 노트를 펼치는 순간, 입구가 닫혔다.</p>
+      <p>주어진 단서는 <b>모식도</b>, 그리고 점점 드러나는 <b>사진</b>과 <b>기록</b>뿐.</p>
+      <p class="red">18개의 지형 이름을 정확히 짚어내야 — 살아서 나갈 수 있다.</p>
+    </div>
+    <button id="btn-start" class="btn btn-danger">▶ 입장하기</button>
+    <p class="hint-small">방향키/마우스로 진행 · 헤드폰 권장 · 고등학교 통합사회 「자연환경과 인간」 단원 학습용</p>
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 1. 허브 — 5개 방 선택                                 -->
+<!-- ====================================================== -->
+<section id="screen-hub" class="screen">
+  <header class="topbar">
+    <div class="brand">GEO·ESCAPE</div>
+    <div class="hud">
+      <span class="hud-item">해결 <b id="hud-solved">0</b> / 18</span>
+      <span class="hud-item">힌트 사용 <b id="hud-hints">0</b></span>
+      <button class="btn-ghost" id="btn-map">🗺 세계지도</button>
+      <button class="btn-ghost" id="btn-reset" title="처음부터 다시 시작">↺</button>
+    </div>
+  </header>
+
+  <h2 class="hub-title">봉인된 방을 선택하라</h2>
+  <p class="hub-sub">각 방의 표본을 모두 해석하면 다음 방의 문이 열린다.</p>
+
+  <div id="rooms" class="rooms"></div>
+
+  <div class="hub-footer">
+    <button id="btn-escape" class="btn btn-escape" disabled>🚪 최종 탈출 시도</button>
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 2. 방 내부 — 퍼즐 진행                                -->
+<!-- ====================================================== -->
+<section id="screen-room" class="screen">
+  <header class="topbar">
+    <button class="btn-ghost" id="btn-back-hub">◀ 허브</button>
+    <div class="brand" id="room-name">…</div>
+    <div class="hud">
+      <span class="hud-item">방 진행 <b id="room-progress">0/0</b></span>
+    </div>
+  </header>
+
+  <div id="puzzle" class="puzzle">
+    <div class="puzzle-left">
+      <div class="diagram-card">
+        <div class="diagram-label">표본 #<span id="puzzle-no">1</span> — 모식도</div>
+        <div class="diagram-frame">
+          <img id="diagram-img" alt="모식도" />
+          <div class="diagram-noise"></div>
+        </div>
+        <div class="diagram-thumbs" id="diagram-thumbs"></div>
+      </div>
+    </div>
+
+    <div class="puzzle-right">
+      <h2 class="puzzle-q">이 지형의 이름은?</h2>
+
+      <div class="hint-row">
+        <button class="btn btn-hint" id="btn-hint-photo">📷 힌트 1 — 실제 사진</button>
+        <button class="btn btn-hint" id="btn-hint-text">📜 힌트 2 — 형성 과정</button>
+      </div>
+
+      <div id="hint-photo" class="hint-panel hidden">
+        <div class="hint-title">실제 사진 <span class="src" id="photo-credit"></span></div>
+        <div class="photo-frame">
+          <img id="photo-img" alt="실제 사진" />
+          <div class="photo-loading" id="photo-loading">⏳ Wikimedia에서 자료 불러오는 중…</div>
+        </div>
+      </div>
+
+      <div id="hint-text" class="hint-panel hidden">
+        <div class="hint-title">현장 노트</div>
+        <p id="text-desc"></p>
+        <p class="formation" id="text-formation"></p>
+      </div>
+
+      <div class="answer-row" id="answer-row"></div>
+
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 3. 세계지도 모달                                       -->
+<!-- ====================================================== -->
+<div id="map-modal" class="modal">
+  <div class="modal-inner map-modal-inner">
+    <header class="modal-header">
+      <h3>🗺 세계지도 — 18개 지형의 실제 위치</h3>
+      <button class="btn-ghost" id="btn-close-map">✕</button>
+    </header>
+    <div id="leaflet-map"></div>
+    <div class="map-legend">
+      <span class="lg lg-karst"></span>카르스트
+      <span class="lg lg-arid"></span>건조
+      <span class="lg lg-glacier"></span>빙하
+      <span class="lg lg-coast"></span>해안
+      <span class="lg lg-volcano"></span>화산
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- 4. 엔딩 — 귀엽고 힘찬 크레딧                          -->
+<!-- ====================================================== -->
+<section id="screen-credits" class="screen credits-stage">
+  <div class="confetti" id="confetti"></div>
+  <div class="credits-sky">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="credits-banner">
+    <h1>🎉 탈출 성공! 🎉</h1>
+    <p>당신은 지구의 가장 독특한 18가지 지형을 모두 해석해 냈다.</p>
+  </div>
+
+  <div class="credits-scroll">
+    <div class="credits-track" id="credits-track"></div>
+  </div>
+
+  <div class="credits-actions">
+    <button class="btn btn-cute" id="btn-replay">↺ 다시 도전</button>
+    <button class="btn btn-cute" id="btn-credits-map">🗺 지도에서 다시 보기</button>
+  </div>
+</section>
+
+<!-- 사운드 (선택) — 단순 톤만 -->
+<audio id="snd-correct" src="data:audio/wav;base64,UklGRoQAAABXQVZFZm10IBAAAAABAAEARKwAAESsAAABAAgAZGF0YV8AAAB/f3+AgIB/f39/gICAgIB/" preload="auto"></audio>
+
+<!-- ====================================================== -->
+<!-- 스크립트                                              -->
+<!-- ====================================================== -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/data.js"></script>
+<script src="js/wikimedia.js"></script>
+<script src="js/map.js"></script>
+<script src="js/credits.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
